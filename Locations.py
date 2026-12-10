@@ -1299,6 +1299,8 @@ def get_location_data(player: Optional[int], options: Optional[PhoaOptions]) -> 
         "Atai Town - West residence balcony pot": PhoaLocationData(
             region="atai_town",
             address=7676238,
+            rule=lambda state: logic.can_hit_switch_from_a_distance(state)
+                               or logic.can_use_whirlwind(state),
             flags=PhoaFlag.MOONSTONE,
             vanillaItem="Moonstone",
         ),
